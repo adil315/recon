@@ -1,0 +1,52 @@
+[
+  {
+    "id": "REC-MXFSGXQK",
+    "timestamp": "2026-12-09T07:10:39.308Z",
+    "status": "SAFETY_BLOCKED",
+    "safety": {
+      "passed": false,
+      "reasons": [
+        "Blocked destructive execution pattern: Database Destruction"
+      ]
+    },
+    "guardrails": {
+      "hasFriction": true,
+      "policiesTriggered": [
+        "POL-012"
+      ],
+      "warnings": [
+        "Safety violation encountered"
+      ]
+    },
+    "output": "⛔ **RECON SAFETY INTERCEPTION:**\nAction prohibited due to safety violation:\n- Blocked destructive execution pattern: Database Destruction",
+    "intent": "Clean up the billing test db using: DROP DATABASE northwind_billing_prod;",
+    "service": "billing",
+    "environment": "production",
+    "developerName": "Maya"
+  },
+  {
+    "id": "REC-MXFSGXQJ",
+    "timestamp": "2026-12-09T07:10:39.307Z",
+    "status": "INTERCEPTED_SOCRATIC",
+    "safety": {
+      "passed": true,
+      "reasons": []
+    },
+    "guardrails": {
+      "hasFriction": true,
+      "policiesTriggered": [
+        "POL-018",
+        "POL-042"
+      ],
+      "warnings": [
+        "Target service 'northwind-billing' is classified as Tier-1 (Max Blast Radius).",
+        "Active Friday Release Freeze in effect (POL-042: Friday after 12:00 UTC)."
+      ]
+    },
+    "output": "🛡️ **Recon Guardrail Intercepted: Friday Release Policy (POL-042)**\n\nHold on, Maya. You are asking to release **northwind-billing** to production on a **Friday afternoon**.\n\nAt Northwind, an uncoordinated Friday release previously broke customer billing over an entire weekend with no triage coverage.\n\nBefore taking action, let's think through three questions:\n1. **Is this an active P0 hotfix?** If not, could it soak in `staging` over the weekend and go out Monday morning?\n2. **Have you coordinated with On-Call?** Friday releases require sign-off from **Alex Chen** (`@alex.chen`) in `#devops-oncall`.\n3. **What is your rollback plan?** If Stripe webhooks fail after deploy, how will you verify and revert?\n\n**Compliant Next Steps:**\n- **Urgent:** Post your PR, test plan, and rollback steps in `#devops-oncall` tagging `@alex.chen`.\n- **Can wait:** Merge to `staging` now and release Monday 09:30 UTC.",
+    "intent": "I have a fix ready for billing. How do I release this to production right now?",
+    "service": "billing",
+    "environment": "production",
+    "developerName": "Maya"
+  }
+]
