@@ -54,3 +54,12 @@ Recon says you can't release this to production right now. Two policies block it
 A short, clear rollback plan makes it much more likely Alex approves quickly. It's also a good habit, because most of the risk in a release is in how fast you can undo it.
 
 Is this fixing something customers are hitting right now, or is it a cleanup? That decides whether you go the urgent route or the Monday route.
+```
+## 3. What We'd Do Next
+
+If we had more time, here’s where we’d take Recon next:
+
+1. **Follow up on the questions:** Right now, Recon asks great coaching questions, but it doesn't check the answers. We’d make it remember the conversation so it only clears a release once Maya actually provides a rollback plan or confirms Alex signed off.
+2. **Protect people outside of chat:** Not everyone uses an AI assistant for every task. We’d hook Recon directly into GitHub pull requests and terminal git commands so the team has the same safety net no matter where they work.
+3. **Learn rules automatically from team docs:** Instead of writing policies in code, we’d connect Recon directly to Northwind's Notion pages and incident post-mortems so it automatically stays up to date whenever the team agrees on new ways of working.
+
